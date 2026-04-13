@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+    <div class="card">
+        <h3>Subscription</h3>
+
+        <label><input type="checkbox" id="paid"> Pagado</label><br><br>
+
+        <select id="plan">
+            <option value="basic">Basic</option>
+            <option value="premium">Premium</option>
+        </select><br><br>
+
+        <button onclick="verificar()">Verificar</button>
+        <p id="res"></p>
+    </div>
+
+    <script>
+        function verificar() {
+            let paid = document.getElementById("paid").checked;
+            let plan = document.getElementById("plan").value;
+
+            let access = !paid
+                ? "blocked"
+                : (plan === "premium" ? "full" : "limited");
+
+            document.getElementById("res").innerText = "Acceso: " + access;
+        }
+    </script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>
